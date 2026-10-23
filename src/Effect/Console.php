@@ -1,18 +1,48 @@
 <?php
 
-$log = function($s) { return function() use($s) { echo $s . "\n"; }; };
-$warn = function($s) { return function() use($s) { file_put_contents('php://stderr', $s . "\n"); }; };
-$error = function($s) { return function() use($s) { file_put_contents('php://stderr', $s . "\n"); }; };
-$info = function($s) { return function() use($s) { echo $s . "\n"; }; };
-$debug = function($s) { return function() use($s) { echo $s . "\n"; }; };
+$log = function ($s) {
+    return function () use ($s) {
+        echo $s . "\n";
+    };
+};
+$warn = function ($s) {
+    return function () use ($s) {
+        file_put_contents('php://stderr', $s . "\n");
+    };
+};
+$error = function ($s) {
+    return function () use ($s) {
+        file_put_contents('php://stderr', $s . "\n");
+    };
+};
+$info = function ($s) {
+    return function () use ($s) {
+        echo $s . "\n";
+    };
+};
+$debug = function ($s) {
+    return function () use ($s) {
+        echo $s . "\n";
+    };
+};
 
-$time = function($s) { return function() {}; };
-$timeLog = function($s) { return function() {}; };
-$timeEnd = function($s) { return function() {}; };
-$clear = function() {};
-$group = function($s) { return function() {}; };
-$groupCollapsed = function($s) { return function() {}; };
-$groupEnd = function() {};
+$time = function ($s) {
+    return function () {};
+};
+$timeLog = function ($s) {
+    return function () {};
+};
+$timeEnd = function ($s) {
+    return function () {};
+};
+$clear = function () {};
+$group = function ($s) {
+    return function () {};
+};
+$groupCollapsed = function ($s) {
+    return function () {};
+};
+$groupEnd = function () {};
 
 $exports['log'] = $log;
 $exports['warn'] = $warn;

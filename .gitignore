@@ -13,3 +13,6 @@ test/actual_output.txt
 output
 output.bak
 .psc-ide-port
+
+# Shared PHP editing conventions.
+!/.editorconfig
