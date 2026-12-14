@@ -1,59 +1,43 @@
 <?php
+declare(strict_types=1);
 
-$log = function ($s) {
-    return function () use ($s) {
-        echo $s . "\n";
-    };
-};
-$warn = function ($s) {
-    return function () use ($s) {
-        file_put_contents('php://stderr', $s . "\n");
-    };
-};
-$error = function ($s) {
-    return function () use ($s) {
-        file_put_contents('php://stderr', $s . "\n");
-    };
-};
-$info = function ($s) {
-    return function () use ($s) {
-        echo $s . "\n";
-    };
-};
-$debug = function ($s) {
-    return function () use ($s) {
-        echo $s . "\n";
-    };
-};
+namespace Effect\Console;
 
-$time = function ($s) {
-    return function () {};
-};
-$timeLog = function ($s) {
-    return function () {};
-};
-$timeEnd = function ($s) {
-    return function () {};
-};
-$clear = function () {};
-$group = function ($s) {
-    return function () {};
-};
-$groupCollapsed = function ($s) {
-    return function () {};
-};
-$groupEnd = function () {};
+function log(string $s): void
+{
+    echo $s . "\n";
+}
 
-$exports['log'] = $log;
-$exports['warn'] = $warn;
-$exports['error'] = $error;
-$exports['info'] = $info;
-$exports['debug'] = $debug;
-$exports['time'] = $time;
-$exports['timeLog'] = $timeLog;
-$exports['timeEnd'] = $timeEnd;
-$exports['clear'] = $clear;
-$exports['group'] = $group;
-$exports['groupCollapsed'] = $groupCollapsed;
-$exports['groupEnd'] = $groupEnd;
-return $exports;
+function warn(string $s): void
+{
+    \file_put_contents('php://stderr', $s . "\n");
+}
+
+function error(string $s): void
+{
+    \file_put_contents('php://stderr', $s . "\n");
+}
+
+function info(string $s): void
+{
+    echo $s . "\n";
+}
+
+function debug(string $s): void
+{
+    echo $s . "\n";
+}
+
+function time(string $s): void {}
+
+function timeLog(string $s): void {}
+
+function timeEnd(string $s): void {}
+
+function clear(): void {}
+
+function group(string $s): void {}
+
+function groupCollapsed(string $s): void {}
+
+function groupEnd(): void {}
